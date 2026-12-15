@@ -5,7 +5,7 @@ import { icon } from '../icons.js';
 function brandPanel() {
   return h('div', { class: 'auth-brand' },
     h('div', null,
-      h('div', { class: 'auth-logo' }, 'VIDA'),
+      h('div', { class: 'auth-logo' }, h('img', { src: 'img/vida-logo.png', alt: 'Vida Volunteer' })),
       h('div', { class: 'auth-title' }, 'Dental clinic system'),
       h('p', { class: 'auth-tag' }, 'Registration, consent, triage, treatment and checkout. Everything stays on this laptop and works without internet.')),
     h('dl', { class: 'auth-spec' }, h('dt', null, 'MODE'), h('dd', { style: { margin: 0 } }, 'Offline · local data'), h('dt', null, 'ORG'), h('dd', { style: { margin: 0 } }, 'VIDA (Vida Volunteer)')));

@@ -3,6 +3,9 @@
 **Download:** `VIDA-Dental-Setup-<version>.exe` (installs, and updates itself online) or `VIDA-Dental-Portable-<version>.exe` (runs without installing; update it from a USB drive or folder).
 
 ### New in 0.2
+- **Vida Volunteer logo:** it appears in the top bar, on the sign-in screen, as the app and installer icon, and on the quick guide.
+- **Patients stay visible overnight:** a patient who was not checked out by the end of a clinic day stays on the stations the next day, tagged "From <date>". Before this fix they disappeared from every screen. The dashboard counts them too.
+- **Tablet fix:** press-and-hold on a tooth (to add a note) no longer also toggles the mark.
 - **Friendlier, faster tooth chart** (Triage and Treatment):
   - Real tooth shapes, coloured by what's marked.
   - Rounded mark chips that show their counts.
@@ -31,5 +34,4 @@ Spanish/English registration with required medical history and warning flags, re
 
 ### Before live clinics
 - The consent text is **draft wording**. Replace it with VIDA's approved forms.
-- The app icon is a placeholder until the VIDA logo arrives.
 - Windows shows an "Unknown publisher" warning the first time, because the installer is not code-signed yet. Choose **More info → Run anyway**.

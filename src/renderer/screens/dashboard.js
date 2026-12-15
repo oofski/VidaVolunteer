@@ -54,6 +54,7 @@ export async function dashboard(app, el) {
             v.flags.length ? flagPills(v.flags.slice(0, 2).concat(v.flags.length > 2 ? [`+${v.flags.length - 2}`] : [])) : null))
             : h('div', { class: 'board-empty' }, 'Empty')));
       })),
+      t.carried_over ? h('p', { class: 'muted' }, `${t.carried_over} patient(s) from an earlier day of this clinic are still waiting (tagged “From …”).`) : null,
       t.left ? h('p', { class: 'muted' }, `${t.left} patient(s) left today without care.`) : null
     );
   }

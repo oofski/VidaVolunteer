@@ -1,7 +1,7 @@
 // Shared layout for the clinic stations: a queue on the left, the open
 // patient on the right. The queue refreshes every few seconds; the open
 // patient is never repainted under someone's hands.
-import { h, add, mount, call, attempt, emptyState, pill, minutesSince, input } from '../lib.js';
+import { h, add, mount, call, attempt, emptyState, pill, minutesSince, input, fmtDate } from '../lib.js';
 import { icon } from '../icons.js';
 
 export function queueItem(v, { selected, onclick, extra } = {}) {
@@ -15,6 +15,7 @@ export function queueItem(v, { selected, onclick, extra } = {}) {
         !v.consent_signed ? pill('No consent', 'warn') : null,
         v.returning ? pill('Returning', 'info') : null,
         v.priority === 'urgent' ? pill('Urgent', 'danger') : null,
+        v.carried_over ? pill('From ' + fmtDate(v.visit_date), 'warn') : null,
         extra ? extra(v) : null)));
 }
 

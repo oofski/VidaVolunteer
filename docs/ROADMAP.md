@@ -9,11 +9,10 @@ Dates follow VIDA's intake: a working test version by **December 10**, the first
 | 0.3 | Reports by year, season, country, trip code and community (patient counts, treatments, survey results, conditions, demographics, patients per dentist, progress against target), exported as PDF, Excel and CSV | Next |
 | 0.4 | X-ray upload (images exported from the Woodpecker unit) attached to the visit; patient visit summary PDF to share by WhatsApp or email | Planned |
 | 0.5 | Tablets and phones: one laptop hosts the clinic on local Wi-Fi so Android tablets and iPads join through their browser, with no internet needed (QR check-in, device-to-device sharing) | Planned |
-| 0.6 | Voice-to-text notes; replace draft consent and form text with VIDA's approved forms in every language; VIDA logo | Waiting on VIDA's materials |
+| 0.6 | Voice-to-text notes; replace draft consent and form text with VIDA's approved forms in every language | Waiting on VIDA's materials |
 | Later | Cloud backup to VIDA's Google Workspace; medical and vision workflows | To scope |
 
 ## Waiting on VIDA
 - Every paper form, in every language (consent wording is a draft until then).
-- The VIDA logo (the app icon is a placeholder).
 - Photos of a clinic setup.
 - The full list of registration fields.

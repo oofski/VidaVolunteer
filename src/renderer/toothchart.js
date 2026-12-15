@@ -149,13 +149,15 @@ export function toothChart({ chart, numbering, editable = true, onchange }) {
     paint(el);
     if (e.pointerType !== 'mouse') {
       const code = el.dataset.code;
-      holdTimer = setTimeout(() => { if (stroke && stroke.done.size === 1) { setMark(code, mode, !stroke.on); stroke = null; history.pop(); changed(); editNote(code); } }, 550);
+      holdTimer = setTimeout(() => { if (stroke && stroke.done.size === 1) { setMark(code, mode, !stroke.on); stroke = null; history.pop(); painted = true; changed(); editNote(code); } }, 550);
     }
   });
-  const move = (e) => { if (stroke) { clearTimeout(holdTimer); paint(toothAt(e.clientX, e.clientY)); } };
+  const move = (e) => { if (!wrap.isConnected) { cleanup(); return; } if (stroke) { clearTimeout(holdTimer); paint(toothAt(e.clientX, e.clientY)); } };
   const up = () => {
+    if (!wrap.isConnected) { cleanup(); return; }
     clearTimeout(holdTimer);
-    if (!stroke) return;
+    // After a press-and-hold (note), the click that follows the release is ignored too.
+    if (!stroke) { if (painted) setTimeout(() => { painted = false; }, 0); return; }
     stroke = null;
     painted = true;
     setTimeout(() => { painted = false; }, 0);

@@ -86,7 +86,7 @@ function renderShell() {
   shellEl = h('div', { class: 'shell' + (railOpen ? ' rail-open' : '') },
     h('header', { class: 'topbar' },
       toggle,
-      h('a', { class: 'tb-brand', href: '#/dashboard', style: { textDecoration: 'none', color: 'inherit' } }, h('b', null, 'VIDA'), h('span', null, 'Dental')),
+      h('a', { class: 'tb-brand', href: '#/dashboard', style: { textDecoration: 'none', color: 'inherit' }, 'aria-label': 'VIDA Dental — dashboard' }, h('img', { class: 'tb-logo', src: 'img/vida-logo.png', alt: 'Vida Volunteer' }), h('span', null, 'Dental')),
       h('div', { class: 'tb-divider' }),
       statusEl),
     rail,

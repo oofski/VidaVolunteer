@@ -91,7 +91,7 @@ a { color: var(--link); }
 .tb-btn.on, .tb-btn[aria-expanded="true"] { background: var(--inverse-2); }
 .tb-icon { padding: 0; width: var(--header); }
 .tb-brand { display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s5) 0 var(--s3); font-size: 14px; white-space: nowrap; }
-.tb-brand b { font-weight: 700; letter-spacing: 2px; color: var(--accent); font-size: 15px; }
+.tb-logo { height: 28px; width: auto; display: block; }
 .tb-brand span { font-family: var(--mono); color: var(--inverse-text-2); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
 .tb-divider { width: 1px; background: var(--inverse-line); margin: 12px 0; }
 .tb-clinic { display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s5); color: var(--inverse-text-2); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -267,7 +267,7 @@ input:disabled { color: #8d8d8d; border-bottom-color: transparent; cursor: not-a
 .auth-brand { position: relative; background: var(--inverse); color: var(--inverse-text); padding: var(--s9); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
   background-image: linear-gradient(var(--inverse-2) 1px, transparent 1px), linear-gradient(90deg, var(--inverse-2) 1px, transparent 1px); background-size: 32px 32px; }
 .auth-brand::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--accent); }
-.auth-logo { font-size: 64px; font-weight: 700; letter-spacing: 10px; line-height: 1; color: var(--accent); }
+.auth-logo img { display: block; height: 96px; width: auto; max-width: 100%; }
 .auth-title { font-family: var(--mono); font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: var(--inverse-text-2); margin-top: var(--s4); }
 .auth-tag { max-width: 380px; margin-top: var(--s6); font-size: 16px; line-height: 24px; color: var(--inverse-text-2); }
 .auth-spec { font-family: var(--mono); font-size: 12px; color: #8d8d8d; letter-spacing: .32px; display: grid; grid-template-columns: auto 1fr; gap: 4px var(--s5); }

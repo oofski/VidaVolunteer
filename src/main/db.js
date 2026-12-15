@@ -802,8 +802,11 @@ function createStore(db, file) {
         (SELECT COUNT(*) FROM consents c WHERE c.visit_id = v.id) consent_count,
         (SELECT COUNT(*) FROM visits pv WHERE pv.patient_id = v.patient_id AND pv.id != v.id AND pv.status != 'left') previous_visits
         FROM visits v JOIN patients p ON p.id = v.patient_id
-        WHERE v.event_id = ? ${filter.today ? 'AND v.visit_date = ?' : ''}
-        ORDER BY v.visit_date, v.queue_number`).all(...[ev.id].concat(filter.today ? [localDate()] : []));
+        WHERE v.event_id = ? ${filter.today ? `AND (v.visit_date = ? OR v.status IN (${OPEN_STATUSES.map(() => '?').join(',')}))` : ''}
+        ORDER BY v.visit_date, v.queue_number`).all(...[ev.id].concat(filter.today ? [localDate(), ...OPEN_STATUSES] : []));
+    // "Today" also keeps anyone from an earlier day of this clinic who was never
+    // checked out, so nobody disappears from the stations overnight.
+    const today = localDate();
     const visits = rows.map(r => {
       const triage = pj(r.triage, null);
       const tr = pj(r.treatment, {});
@@ -816,6 +819,7 @@ function createStore(db, file) {
         route_cleaning: !!r.route_cleaning, route_restorative: !!r.route_restorative,
         cleaning_done: !!r.cleaning_done, restorative_done: !!r.restorative_done,
         cleaning_started: !!tr.cleaning, restorative_started: !!tr.restorative,
+        carried_over: r.visit_date !== today,
         checked_in_at: r.checked_in_at, checked_out_at: r.checked_out_at, triaged_by: r.triaged_by,
         updated_at: r.updated_at
       };
@@ -829,21 +833,24 @@ function createStore(db, file) {
     const { visits } = queue(ev.id);
     const today = localDate();
     const todays = visits.filter(v => v.visit_date === today);
+    // Patients still in the clinic from an earlier day count as waiting today.
+    const active = visits.filter(v => v.visit_date === today || OPEN_STATUSES.includes(v.status));
     const count = (list, s) => list.filter(v => v.status === s).length;
     const seen = visits.filter(v => v.status !== 'left').length;
     return {
       event: ev,
       today: {
         checked_in: todays.filter(v => v.status !== 'left').length,
-        waiting_triage: count(todays, 'waiting_triage'),
-        waiting_education: count(todays, 'waiting_education'),
-        waiting_treatment: count(todays, 'waiting_treatment') + count(todays, 'in_treatment'),
-        ready_checkout: count(todays, 'ready_checkout'),
+        waiting_triage: count(active, 'waiting_triage'),
+        waiting_education: count(active, 'waiting_education'),
+        waiting_treatment: count(active, 'waiting_treatment') + count(active, 'in_treatment'),
+        ready_checkout: count(active, 'ready_checkout'),
+        carried_over: active.filter(v => v.visit_date !== today).length,
         checked_out: count(todays, 'checked_out'),
         left: count(todays, 'left')
       },
       event_totals: { seen, checked_out: count(visits, 'checked_out'), target: ev.target_patients },
-      board: todays
+      board: active
     };
   }
 
