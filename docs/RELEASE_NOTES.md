@@ -3,6 +3,11 @@
 **Download:** `VIDA-Dental-Setup-<version>.exe` (installs, and updates itself online) or `VIDA-Dental-Portable-<version>.exe` (runs without installing; update it from a USB drive or folder).
 
 ### New in 0.2
+- **New look:** softer, rounder and more modern, in the Vida Volunteer blue and green.
+  - The orange is gone.
+  - A white header shows the logo.
+  - Cards, buttons and controls are rounded, with gentle shadows.
+  - Pill-shaped switches, a gradient clinic banner and queue-number ticket, and smooth transitions between screens.
 - **Vida Volunteer logo:** it appears in the top bar, on the sign-in screen, as the app and installer icon, and on the quick guide.
 - **Patients stay visible overnight:** a patient who was not checked out by the end of a clinic day stays on the stations the next day, tagged "From <date>". Before this fix they disappeared from every screen. The dashboard counts them too.
 - **Tablet fix:** press-and-hold on a tooth (to add a note) no longer also toggles the mark.

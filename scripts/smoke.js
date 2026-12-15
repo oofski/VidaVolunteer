@@ -38,6 +38,7 @@ async function run(win) {
     if (stray) errors.push(`${name}: ${stray} stray "null/undefined" text on screen`);
     // Pop-up notices are left out of the screenshots (they are reused in the user guide).
     await win.webContents.executeJavaScript(`document.getElementById('toasts')?.replaceChildren(); true`);
+    await wait(150);
     const img = await win.webContents.capturePage();
     fs.writeFileSync(path.join(outDir, name + '.png'), img.toPNG());
     console.log('  screenshot', name);

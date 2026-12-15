@@ -61,10 +61,14 @@ VIDA Dental runs a VIDA dental clinic day on a Windows laptop, with or without i
   - Items marked "warn" need "Dentist confirmed" ticked (ibuprofen with an aspirin allergy).
 
 ## Screen layout and design
-- **Header (48 px, dark):** the menu button, the VIDA wordmark, the running clinic, an "Offline · local data" indicator, the walkthrough (?) button, the version (it turns orange when an update is ready) and the user menu (change PIN, sign out).
+- **Header (60 px, white):** the menu button, the VIDA wordmark, the running clinic, an "Offline · local data" indicator, the walkthrough (?) button, the version (it turns orange when an update is ready) and the user menu (change PIN, sign out).
 - **Icon rail (48 px):** icons with hover labels. The menu button opens it to 208 px with labels, and each laptop remembers the choice.
 - **Station screens:** the queue (320 px) folds away to a 40 px handle so the patient's chart gets the full width. The choice is remembered per station.
-- **Visual system:** IBM Carbon Design System Gray 10 tokens, the 8 px spacing scale, square corners, IBM Plex Sans and Mono, and Carbon icons, all bundled for offline use. VIDA dental orange `#F7941D` is the single accent, used for primary actions, the current item and progress, with near-black text on it.
+- **Visual system:** a light, rounded design in the Vida Volunteer logo colours, blue `#00ACE7` and green `#5AB947`.
+  - Primary actions use the darker blue `#0077B6`, with white text that passes contrast.
+  - Cards have 12–16 px corners and soft shadows; switches are pill-shaped.
+  - Short easing animations run between screens, and they are turned off when Windows' "reduce motion" setting is on.
+  - IBM Plex fonts and Carbon icons are bundled for offline use.
 
 ## Tooth chart (quick charting)
 - **Where:** used in Triage and Treatment. It is styled softer than the rest of the app on purpose.
