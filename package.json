@@ -18,7 +18,8 @@
   },
   "devDependencies": {
     "electron": "44.9.3",
-    "electron-builder": "26.18.0"
+    "electron-builder": "26.18.0",
+    "nodemailer": "10.6.7"
   },
   "engines": {
     "node": ">=22.13"

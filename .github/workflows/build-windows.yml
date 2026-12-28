@@ -20,8 +20,13 @@ concurrency:
 jobs:
   build:
     runs-on: windows-2022
+    env:
+      # Email goes out only once the mail account is saved as repository secrets.
+      MAIL_READY: ${{ secrets.MAIL_USERNAME != '' && secrets.MAIL_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # full history and tags, so the email can list what changed
 
       - uses: actions/setup-node@v5
         with:
@@ -74,6 +79,24 @@ jobs:
           # Publish only once every file is there, so laptops never see a half-uploaded release.
           gh release edit "v$VERSION" --draft=false --latest
           gh release view "v$VERSION" --json assets --jq '.assets[].name'
+
+      - name: Email the clinic team about the new version
+        if: env.MAIL_READY == 'true'
+        continue-on-error: true   # the release is already published; a mail problem must not fail it
+        env:
+          VERSION: ${{ env.VERSION }}
+          MAIL_SERVER: ${{ secrets.MAIL_SERVER }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          NOTIFY_EMAIL: ${{ vars.NOTIFY_EMAIL }}
+        run: node scripts/release-email.js
+
+      - name: Note that release emails are not set up yet
+        if: env.MAIL_READY != 'true'
+        shell: bash
+        run: echo "::notice title=Release email not sent::Add the MAIL_USERNAME and MAIL_PASSWORD repository secrets to email the clinic team about each new version."
 
       - name: Keep the installers with this run
         uses: actions/upload-artifact@v4

@@ -63,4 +63,26 @@ Every push to the release branch runs the tests on Windows, then builds the inst
 - The version is `major.minor` from `package.json`, plus the build number.
 - To start a new series, bump `major.minor` in `package.json`.
 
+### Email when a new version is published
+
+After each release is published, the build emails the clinic team. The email gives the version number, what changed since the last version, how to update, and the download links. The script is `scripts/release-email.js`.
+
+To turn it on, open the repository on GitHub → **Settings → Secrets and variables → Actions** and add:
+
+| Name | Type | Value |
+|---|---|---|
+| `MAIL_USERNAME` | secret | The address that sends the email, e.g. a VIDA Google Workspace account |
+| `MAIL_PASSWORD` | secret | Its password. For Google Workspace or Gmail, an **app password** (Google Account → Security → 2-Step Verification → App passwords) |
+| `MAIL_SERVER` | secret, optional | Default `smtp.gmail.com` |
+| `MAIL_PORT` | secret, optional | Default `465` |
+| `NOTIFY_EMAIL` | variable, optional | Who receives it, comma-separated. Default `lucia@vidavolunteertravel.org` |
+
+Until the two secrets are added, builds still publish normally and show a "Release email not sent" note.
+
+To preview the email without sending it:
+
+```bash
+node scripts/release-email.js --dry-run
+```
+
 See [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) for the full specification and [docs/ROADMAP.md](docs/ROADMAP.md) for what comes next.
